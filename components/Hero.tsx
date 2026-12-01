@@ -1,136 +1,186 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
-import { HeroShowcase } from '@/components/HeroShowcase';
+import { HeroBooks } from '@/components/HeroBooks';
+import { HeroLetter } from '@/components/HeroLetter';
 import { siteConfig } from '@/data/site';
+import { withBase } from '@/lib/runtime';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const stats = [
-  { value: 'End-to-End', label: 'Development' },
-  { value: 'Production', label: 'Ready Code' },
-  { value: 'AI-First', label: 'Approach' },
-];
+const NAME = ['SHIVAM', 'SINGH'];
+const nameSize = 'text-[clamp(3.6rem,17vw,11.5rem)]';
 
 export function Hero() {
+  const reduce = useReducedMotion();
+  const nameRef = useRef<HTMLDivElement>(null);
+  const [ink, setInk] = useState(true);
+
+  // The ink intro plays once per visit, and not at all for reduced motion.
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('ink-intro') === '1';
+      sessionStorage.setItem('ink-intro', '1');
+    } catch {
+      /* storage blocked: just play it */
+    }
+    if (reduce || seen) setInk(false);
+  }, [reduce]);
+
+  // The ink spotlight: the outlined name fills in under the pointer.
+  const onMove = (e: React.PointerEvent) => {
+    const el = nameRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+  const onLeave = () => {
+    nameRef.current?.style.setProperty('--mx', '-999px');
+  };
+
+  const delay = ink && !reduce ? 1.0 : 0.1;
+
+  const lines = (fill: boolean) =>
+    NAME.map((word) => (
+      <span
+        key={word}
+        className={`block text-left ${
+          fill ? 'text-accent' : 'text-transparent [-webkit-text-stroke:1.5px_var(--text-primary)] sm:[-webkit-text-stroke:2px_var(--text-primary)]'
+        }`}
+      >
+        {word}
+      </span>
+    ));
+
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
-    >
-      {/* Subtle background grid, faded toward the edges */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(128,128,140,0.09)_1px,transparent_1px),linear-gradient(90deg,rgba(128,128,140,0.09)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+    <section id="hero" className="relative overflow-hidden" onPointerMove={onMove} onPointerLeave={onLeave}>
+      {ink && !reduce && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[100] bg-[#0b0b0f]"
+          initial={{ clipPath: 'circle(150% at 50% 55%)' }}
+          animate={{ clipPath: 'circle(0% at 50% 55%)' }}
+          transition={{ duration: 1.1, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          onAnimationComplete={() => setInk(false)}
+        />
+      )}
 
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-8 lg:px-12 pt-28 pb-24 pointer-events-none">
-        <div className="lg:w-[50%] flex flex-col pointer-events-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="inline-flex items-center gap-2.5 self-start mb-8 rounded-full border border-border-light bg-bg-secondary/70 backdrop-blur px-4 py-2"
-          >
+      <div className="mx-auto w-full max-w-7xl px-6 pb-20 pt-24 md:px-8 md:pt-28 lg:px-12">
+        {/* Top line */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay }}
+          className="flex items-center justify-between gap-4 text-xs font-medium text-text-tertiary"
+        >
+          <span>Portfolio · {new Date().getFullYear()}</span>
+          <span className="inline-flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-xs tracking-wide text-text-secondary font-medium">
-              Available for new projects
-            </span>
-          </motion.div>
+            Available for new projects
+          </span>
+        </motion.div>
 
-          <div className="font-heading font-bold tracking-tight leading-[1.05] text-text-primary">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease }}
-              className="text-[2.5rem] sm:text-5xl md:text-6xl lg:text-[4.25rem]"
-            >
-              I Build Digital Products
-            </motion.h1>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45, ease }}
-              className="block text-[2.5rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] mt-1"
-            >
-              That Solve{' '}
-              <span className="text-gradient">Real Problems.</span>
-            </motion.span>
+        {/* Name and portrait */}
+        <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div ref={nameRef} style={{ '--mx': '-999px', '--my': '-999px' } as React.CSSProperties} className="min-w-0">
+            <h1 className="relative select-none font-heading font-bold leading-[0.86] tracking-tight">
+              <span className="sr-only">Shivam Singh</span>
+              <motion.span
+                aria-hidden="true"
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: delay + 0.25, ease }}
+                className={`relative block ${nameSize}`}
+              >
+                {lines(false)}
+                <span
+                  className="absolute inset-0 block"
+                  style={{
+                    WebkitMaskImage: 'radial-gradient(circle 170px at var(--mx) var(--my), #000 35%, transparent 100%)',
+                    maskImage: 'radial-gradient(circle 170px at var(--mx) var(--my), #000 35%, transparent 100%)',
+                  }}
+                >
+                  {lines(true)}
+                </span>
+              </motion.span>
+            </h1>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.65 }}
-            className="text-base md:text-lg text-text-secondary max-w-lg mt-8 leading-relaxed"
-          >
-            I&apos;m Shivam Singh — full-stack developer and AI Engineer at{' '}
-            <span className="text-text-primary font-medium">{siteConfig.company.name}</span>.
-            I design and engineer modern websites, SaaS products, AI automations and AI-powered
-            systems for startups and businesses.
-          </motion.p>
-
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.85 }}
-            className="flex flex-wrap gap-4 mt-10"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: delay + 0.1, ease }}
+            className="relative mx-auto aspect-[4/5] w-[min(62vw,240px)] shrink-0 overflow-hidden rounded-t-[999px] rounded-b-2xl border border-border-light bg-bg-elevated shadow-2xl lg:mx-0 lg:w-[290px]"
           >
-            <Button variant="primary" size="lg" href="#work">
-              View My Work
-            </Button>
-            <Button variant="secondary" size="lg" href="#contact" className="bg-bg-primary/60 backdrop-blur">
-              Start a Project
-            </Button>
-          </motion.div>
-
-          {/* Trust indicators */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.1 }}
-            className="grid grid-cols-3 max-w-lg mt-14 pt-8 border-t border-border"
-          >
-            {stats.map((stat, i) => (
-              <div key={stat.label} className={i > 0 ? 'border-l border-border-light pl-3 sm:pl-6' : 'pr-2'}>
-                <p className="text-[13px] min-[380px]:text-[15px] sm:text-2xl font-heading font-bold text-text-primary">{stat.value}</p>
-                <p className="text-[10px] sm:text-xs text-text-tertiary mt-0.5 uppercase tracking-wider">{stat.label}</p>
-              </div>
-            ))}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={withBase('/shivam-singh.jpg')}
+              alt="Portrait of Shivam Singh"
+              className="h-full w-full object-cover object-top"
+              fetchPriority="high"
+            />
           </motion.div>
         </div>
 
-        {/* My work, as a 3D deck. Below the text on phones, beside it on desktop. */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="pointer-events-auto mt-14 lg:absolute lg:right-6 lg:top-1/2 lg:mt-0 lg:w-[46%] lg:-translate-y-1/2 xl:right-12"
-        >
-          <HeroShowcase />
-        </motion.div>
-      </div>
+        {/* Intro, letter, books */}
+        <div className="mt-14 grid items-start gap-12 md:mt-16 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: delay + 0.5 }}
+              className="font-heading text-2xl font-bold leading-snug text-text-primary sm:text-3xl"
+            >
+              Full-stack developer and AI Engineer at {siteConfig.company.name}.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: delay + 0.6 }}
+              className="mt-4 max-w-lg leading-relaxed text-text-secondary"
+            >
+              I design and engineer modern websites, SaaS products, AI automations and AI-powered systems for startups and businesses.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: delay + 0.7 }}
+              className="mt-8 flex flex-wrap gap-4"
+            >
+              <Button variant="primary" size="lg" href="#work">
+                View My Work
+              </Button>
+              <Button variant="secondary" size="lg" href="#contact">
+                Start a Project
+              </Button>
+            </motion.div>
 
-      {/* Scroll Indicator */}
-      <motion.a
-        href="#capabilities"
-        aria-label="Scroll down"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 1.5 }}
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center p-3 text-text-tertiary hover:text-text-secondary transition-colors lg:left-9 lg:translate-x-0"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </motion.div>
-      </motion.a>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: delay + 0.8 }}
+              className="mt-12 max-w-lg"
+            >
+              <HeroLetter />
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: delay + 0.7 }}
+            className="lg:pt-4"
+          >
+            <HeroBooks />
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
