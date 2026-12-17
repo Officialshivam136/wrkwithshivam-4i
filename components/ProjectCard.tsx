@@ -1,111 +1,82 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { fadeInUp } from '@/lib/animations';
-import { type Project } from '@/data/projects';
-import { TiltCard } from '@/components/ui/TiltCard';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import type { Project } from '@/data/projects';
 import { withBase } from '@/lib/runtime';
 
-interface ProjectCardProps {
-  project: Project;
-  index: number;
-}
+const secondaryLink = 'inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-text-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
-  const isComingSoon = project.status === 'coming-soon';
+export function ProjectCard({ project }: { project: Project }) {
+  const isPublished = project.status === 'published';
 
   return (
-    <motion.div
-      variants={fadeInUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
-      custom={index}
-      className="h-full"
-    >
-      <TiltCard max={4} className="rounded-2xl">
-      <div className="group h-full rounded-2xl border border-border bg-bg-primary overflow-hidden flex flex-col hover:border-accent/40 transition-colors duration-300">
-      {/* Image Area */}
-      <div className="w-full aspect-[16/10] relative overflow-hidden bg-bg-elevated">
-        {project.image ? (
-          <>
+    <SpotlightCard>
+      {project.image && (
+        <div className="m-2.5 mb-0 overflow-hidden rounded-xl border border-border bg-bg-elevated">
+          <div className="relative aspect-[16/10]">
             <Image
               src={withBase(project.image)}
-              alt={project.title}
+              alt={`${project.title} project screenshot`}
               fill
               unoptimized
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             />
-            {isComingSoon && (
-              <div className="absolute inset-0 bg-bg-primary/60 backdrop-blur-[2px] flex items-center justify-center">
-                <span className="px-4 py-1.5 rounded-full bg-bg-elevated/80 border border-border-light text-text-secondary text-sm font-medium">
-                  In Progress
-                </span>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-bg-elevated to-bg-secondary flex items-center justify-center">
-            <span className="text-text-tertiary font-medium">
-              {isComingSoon ? 'Coming Soon' : 'Image Coming Soon'}
-            </span>
           </div>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="p-6 md:p-8 flex flex-col flex-grow">
-        <div className="text-xs uppercase tracking-[0.15em] text-accent font-medium">
-          {project.category}
         </div>
-        <h3 className="font-heading text-xl md:text-2xl font-bold text-text-primary mt-2">
+      )}
+
+      <div className="relative z-10 flex grow flex-col px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">
+            {project.category}
+          </p>
+          {project.status === 'coming-soon' && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border-light bg-bg-elevated px-2.5 py-0.5 text-xs text-text-primary">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-500" />
+              In progress
+            </span>
+          )}
+        </div>
+        <h3 className="mt-2 font-heading text-xl font-bold leading-tight tracking-tight text-text-primary sm:text-2xl">
           {project.title}
         </h3>
-        <p className="text-text-secondary mt-2 text-sm flex-grow">
+        <p className="mt-2 text-sm leading-relaxed text-text-secondary">
           {project.shortDescription}
         </p>
 
-        {project.technologies && project.technologies.length > 0 && (
-          <div className="flex flex-wrap gap-2 mt-4">
+        {project.technologies.length > 0 && (
+          <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-5">
             {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="text-xs px-3 py-1 rounded-full border border-border text-text-tertiary"
-              >
+              <li key={tech} className="rounded-full border border-border bg-bg-secondary px-2.5 py-1 text-xs text-text-secondary">
                 {tech}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
 
-        {!isComingSoon && (
-          <div className="flex gap-3 mt-6">
-            {project.slug && (
-              <Link
-                href={`/work/${project.slug}`}
-                className="text-sm font-medium text-text-secondary hover:text-accent transition-colors flex items-center gap-1 py-3 -my-3"
-              >
-                View Project <span aria-hidden="true">&rarr;</span>
-              </Link>
-            )}
+        {isPublished && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border pt-3">
+            <Link
+              href={`/work/${project.slug}`}
+              aria-label={`View project: ${project.title}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-bg-elevated px-3.5 text-sm font-semibold text-text-primary transition-colors hover:bg-accent hover:text-accent-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              View project <span aria-hidden="true">&rarr;</span>
+            </Link>
             {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-text-secondary hover:text-accent transition-colors flex items-center gap-1 py-3 -my-3"
-              >
-                Live Demo <span aria-hidden="true">↗</span>
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={secondaryLink} aria-label={`Live demo: ${project.title}`}>
+                Live demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={secondaryLink} aria-label={`GitHub: ${project.title}`}>
+                GitHub <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
         )}
       </div>
-      </div>
-      </TiltCard>
-    </motion.div>
+    </SpotlightCard>
   );
 }

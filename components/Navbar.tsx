@@ -1,243 +1,105 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '@/data/site';
-import { cn } from '@/lib/utils';
 import { BookingModal } from '@/components/BookingModal';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
+const groups = [
+  { title: 'Explore', links: siteConfig.navItems.slice(0, 2) },
+  { title: 'Background', links: siteConfig.navItems.slice(2, 4) },
+  { title: 'Get in touch', links: siteConfig.navItems.slice(4) },
+];
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
+// The expanding groups and spring entrance are adapted from React Bits Card Nav.
+// https://reactbits.dev/components/card-nav
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const header = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' }
-    );
-
-    siteConfig.navItems.forEach((item) => {
-      const id = item.href.substring(1);
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+    if (!menuOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      trigger.current?.focus();
     }
-  }, [isMobileMenuOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isMobileMenuOpen) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileMenuOpen]);
-
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    if (href.startsWith('#')) {
-      const id = href.substring(1);
-      if (id === 'top') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-      setIsMobileMenuOpen(false);
-      window.history.pushState(null, '', href);
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false);
     }
-  };
+    document.addEventListener('keydown', closeOnEscape);
+    document.addEventListener('pointerdown', closeOutside);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('pointerdown', closeOutside);
+    };
+  }, [menuOpen]);
+
+  function bookCall() {
+    setMenuOpen(false);
+    setBookingOpen(true);
+  }
 
   return (
     <>
-    <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
-        isScrolled
-          ? 'bg-bg-primary/90 backdrop-blur-xl border-b border-border shadow-lg shadow-black/5'
-          : 'bg-transparent'
-      )}
-    >
-      <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-        <div
-          className={cn(
-            'flex items-center justify-between transition-all duration-300',
-            isScrolled ? 'h-16' : 'h-20'
-          )}
-        >
-          {/* Logo */}
-          <Link
-            href="#top"
-            onClick={(e) => handleSmoothScroll(e, '#top')}
-            className="font-heading font-bold text-lg tracking-tight text-text-primary z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-2 py-2.5"
-          >
-            <span className="w-2 h-2 rounded-full bg-accent inline-block" />
-            {siteConfig.logo}
-          </Link>
+      <header ref={header} className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
+        <div className="mx-auto max-w-[72rem] rounded-2xl border border-border-light bg-bg-primary/95 p-1.5 shadow-[0_12px_40px_-18px_#0008] backdrop-blur-xl">
+          <div className="flex min-h-12 items-center justify-between gap-2 px-2 sm:px-3">
+            <Link href="/" onClick={() => setMenuOpen(false)} className={`inline-flex shrink-0 items-center gap-2.5 rounded-md font-heading text-sm font-bold tracking-tight text-text-primary sm:text-base ${focus}`}>
+              <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-accent/15 text-base leading-none text-accent">S</span>
+              {siteConfig.logo}
+            </Link>
 
-          {/* Desktop Nav — right-aligned with CTA */}
-          <div className="hidden md:flex items-center gap-1">
-            <nav className="flex items-center">
-              {siteConfig.navItems.map((item) => {
-                const id = item.href.substring(1);
-                const isActive = activeSection === id;
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => handleSmoothScroll(e, item.href)}
-                    className={cn(
-                      'relative px-4 py-2 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md',
-                      isActive ? 'text-text-primary' : 'text-text-secondary'
-                    )}
-                  >
-                    {item.label}
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeNav"
-                        className="absolute inset-0 rounded-md bg-bg-elevated/50"
-                        style={{ zIndex: -1 }}
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      />
-                    )}
-                  </Link>
-                );
-              })}
+            <nav aria-label="Quick navigation" className="hidden items-center gap-1 lg:flex">
+              {siteConfig.navItems.slice(0, 4).map(({ href, label }) => (
+                <Link key={href} href={`/${href}`} onClick={() => setMenuOpen(false)} className={`rounded-full px-3.5 py-2 text-sm text-text-secondary transition-colors hover:bg-bg-elevated hover:text-text-primary ${focus}`}>
+                  {label}
+                </Link>
+              ))}
             </nav>
 
-            <div className="w-px h-6 bg-border-light mx-4" />
-
-            <ThemeToggle className="mr-3" />
-
-            <button
-              onClick={() => setIsBookingOpen(true)}
-              className="inline-flex h-9 items-center gap-2 justify-center rounded-md bg-accent px-5 text-[13px] font-semibold uppercase tracking-[0.05em] text-accent-fg transition-all hover:bg-accent-hover hover:shadow-lg hover:shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-              Book a Call
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <ThemeToggle className="size-10" />
+              <button ref={trigger} type="button" aria-controls="portfolio-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className={`inline-flex min-h-10 items-center gap-2 rounded-lg border border-border-light px-3 text-sm font-semibold text-text-primary hover:bg-bg-elevated ${focus}`}>
+                {menuOpen ? 'Close' : 'Menu'}
+                <span className="w-3 text-center text-accent" aria-hidden="true">{menuOpen ? '−' : '+'}</span>
+              </button>
+              <button type="button" onClick={bookCall} className={`hidden min-h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg hover:bg-accent-hover md:inline-flex ${focus}`}>
+                Book a call
+              </button>
+            </div>
           </div>
 
-          {/* Mobile: theme switch + menu button */}
-          <div className="md:hidden z-50 flex items-center gap-1">
-          <ThemeToggle className="h-9 w-9" />
-          <button
-            className="z-50 flex flex-col justify-center items-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMobileMenuOpen}
-          >
-            <motion.span
-              animate={isMobileMenuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: -4 }}
-              className="w-5 h-0.5 bg-text-primary block"
-            />
-            <motion.span
-              animate={isMobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="w-5 h-0.5 bg-text-primary block my-1.5"
-            />
-            <motion.span
-              animate={isMobileMenuOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 4 }}
-              className="w-5 h-0.5 bg-text-primary block"
-            />
-          </button>
-          </div>
-        </div>
-      </div>
-
-    </header>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-bg-primary/98 backdrop-blur-xl flex flex-col items-center justify-center overflow-y-auto py-24"
-          >
-            <nav className="flex flex-col items-center gap-6">
-              {siteConfig.navItems.map((item, i) => {
-                const id = item.href.substring(1);
-                const isActive = activeSection === id;
-                return (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 20 }}
-                    transition={{ delay: i * 0.08, duration: 0.3 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={(e) => handleSmoothScroll(e, item.href)}
-                      className={cn(
-                        'text-2xl font-heading font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1',
-                        isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
-                      )}
-                    >
-                      {item.label}
-                    </Link>
+          <nav id="portfolio-menu" aria-label="Portfolio navigation" hidden={!menuOpen}>
+            {menuOpen && (
+              <div className="grid max-h-[calc(100dvh-6rem)] gap-2 overflow-y-auto p-2 pt-3 sm:grid-cols-3">
+                {groups.map(({ title, links }, index) => (
+                  <motion.div key={title} initial={reduceMotion ? false : { opacity: 0, y: -9, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 340, damping: 29, delay: index * 0.045 }} className="rounded-xl border border-border bg-bg-elevated p-3 sm:p-4">
+                    <p className="mb-1 px-2 text-xs font-semibold text-text-secondary">{title}</p>
+                    {links.map(({ href, label }) => (
+                      <Link key={href} href={`/${href}`} onClick={() => setMenuOpen(false)} className={`flex min-h-10 items-center justify-between rounded-lg px-2 text-sm font-semibold text-text-primary hover:bg-bg-primary ${focus}`}>
+                        {label}<span aria-hidden="true" className="text-accent">↗</span>
+                      </Link>
+                    ))}
+                    {index === groups.length - 1 && (
+                      <button onClick={bookCall} type="button" className={`flex min-h-10 w-full items-center justify-between rounded-lg px-2 text-sm font-semibold text-text-primary hover:bg-bg-primary ${focus}`}>
+                        Book a call<span aria-hidden="true" className="text-accent">↗</span>
+                      </button>
+                    )}
                   </motion.div>
-                );
-              })}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ delay: siteConfig.navItems.length * 0.08, duration: 0.3 }}
-                className="mt-6"
-              >
-                <button
-                  onClick={() => { setIsMobileMenuOpen(false); setIsBookingOpen(true); }}
-                  className="inline-flex h-12 items-center gap-2 justify-center rounded-md bg-accent px-8 text-base font-semibold uppercase tracking-wider text-accent-fg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
-                >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
-                  Book a Call
-                </button>
-              </motion.div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
+                ))}
+              </div>
+            )}
+          </nav>
+        </div>
+      </header>
+      <BookingModal isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
     </>
   );
 }

@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { TiltCard } from '@/components/ui/TiltCard';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { ServiceGraphic } from '@/components/ui/ServiceGraphic';
 import { services } from '@/data/services';
 import { staggerContainer, fadeInUp } from '@/lib/animations';
@@ -59,8 +59,8 @@ export function Services() {
         >
           {services.map((service) => (
             <motion.div key={service.number} variants={fadeInUp} className="h-full">
-              <TiltCard max={2.5} className="rounded-2xl">
-                <article className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-secondary p-6 sm:p-8 transition-colors duration-300 ${tones[service.tone].hover}`}>
+              <SpotlightCard className={`bg-bg-secondary ${tones[service.tone].hover}`}>
+                <div className="relative z-10 flex h-full flex-col p-6 sm:p-8">
 
                   <div className="relative mb-6">
                     <ServiceGraphic kind={service.icon} />
@@ -84,9 +84,6 @@ export function Services() {
                     <h3 className="font-heading text-xl font-bold text-text-primary sm:text-2xl">
                       {service.title}
                     </h3>
-                    <span aria-hidden="true" className={`ml-auto self-start font-heading text-sm font-bold ${tones[service.tone].num}`}>
-                      {service.number}
-                    </span>
                   </div>
 
                   <p className="relative mt-5 leading-relaxed text-text-secondary">
@@ -119,8 +116,8 @@ export function Services() {
                   >
                     Discuss this project <span aria-hidden="true">→</span>
                   </a>
-                </article>
-              </TiltCard>
+                </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </motion.div>

@@ -81,7 +81,7 @@ export function Footer() {
             {siteConfig.navItems.map((item) => (
               <Link
                 key={item.label}
-                href={item.href}
+                href={`/${item.href}`}
                 className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-1 py-0.5"
               >
                 {item.label}

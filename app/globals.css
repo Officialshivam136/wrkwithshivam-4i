@@ -129,6 +129,96 @@ html.theme-switching *::after {
   color: transparent;
 }
 
+.work-section {
+  background-image: radial-gradient(ellipse at 8% 0%, var(--glare), transparent 32rem);
+}
+
+/* The moving radial light from React Bits Spotlight Card. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-spotlight-card::after {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      18rem circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent 78%
+    );
+    content: "";
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .work-spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* React Bits Shiny Text sweep, tied to the heading entering the viewport. */
+.work-shiny-text {
+  color: var(--grad-1);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work-shiny-text {
+      background: linear-gradient(110deg, var(--grad-1) 36%, var(--grad-2) 48%, var(--text-primary) 50%, var(--grad-1) 60%);
+      background-size: 230% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: work-shine 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 48%;
+    }
+  }
+}
+
+@keyframes work-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.portfolio-home section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.portfolio-hero {
+  background-image:
+    radial-gradient(ellipse at 82% 25%, var(--glare), transparent 47%),
+    radial-gradient(ellipse at 4% 0%, color-mix(in srgb, var(--grad-2) 10%, transparent), transparent 54%);
+}
+
+.portfolio-hero-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--text-primary) 27%, transparent) 1px, transparent 1px);
+  background-size: 21px 21px;
+  mask-image: radial-gradient(ellipse at 76% 20%, black, transparent 62%);
+  opacity: 0.45;
+}
+
+.portfolio-home :is(#services, #about, #testimonials) {
+  background-image: radial-gradient(ellipse at 0% 10%, var(--glare), transparent 32rem);
+}
+
+.portfolio-home :is(#process, #experience, #stack, #reach, #contact) {
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-blur-in {
+    animation: portfolio-blur-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .portfolio-blur-delay {
+    animation-delay: 100ms;
+  }
+}
+
+@keyframes portfolio-blur-in {
+  from { filter: blur(12px); opacity: 0; transform: translateY(16px); }
+  to { filter: blur(0); opacity: 1; transform: translateY(0); }
+}
+
 /* Endless horizontal ticker (Capabilities strip) */
 @keyframes marquee {
   to {

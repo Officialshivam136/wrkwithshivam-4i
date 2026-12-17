@@ -20,7 +20,7 @@ export function SectionHeading({ eyebrow, title, description, className, align =
       whileInView="visible"
       viewport={{ once: true, margin: '-100px' }}
       className={cn(
-        'mb-16 md:mb-20',
+        'mb-10 md:mb-14',
         align === 'center' && 'text-center',
         className
       )}
@@ -30,13 +30,13 @@ export function SectionHeading({ eyebrow, title, description, className, align =
           'flex items-center gap-3 mb-5',
           align === 'center' && 'justify-center'
         )}>
-          <span className="h-px w-6 bg-accent" />
-          <p className="text-xs font-semibold tracking-[0.25em] uppercase text-accent">
+          <span aria-hidden="true" className="h-px w-7 bg-gradient-to-r from-accent to-emerald-400" />
+          <p className="text-xs font-semibold tracking-[0.17em] uppercase text-text-secondary">
             {eyebrow}
           </p>
         </div>
       )}
-      <h2 className="font-heading text-3xl font-bold tracking-tight text-text-primary sm:text-4xl md:text-5xl leading-[1.1]">
+      <h2 className="font-heading text-[clamp(2.1rem,5.8vw,4.55rem)] font-bold leading-[1.02] tracking-[-0.055em] text-text-primary">
         {title}
       </h2>
       {description && (

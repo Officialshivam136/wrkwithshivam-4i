@@ -13,19 +13,19 @@ import { Contact } from '@/components/Contact';
 
 export default function Home() {
   return (
-    <>
+    <div className="portfolio-home">
       <Hero />
       <Capabilities />
-      <Services />
-      <WorldMapSection />
       <Projects />
+      <Services />
       <Process />
       <About />
       <ExperienceSection />
       <TechStack />
+      <WorldMapSection />
       <Testimonials />
       <CTA />
       <Contact />
-    </>
+    </div>
   );
 }

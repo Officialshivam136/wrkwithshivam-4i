@@ -104,7 +104,7 @@ function Countdown({ launchDate, reduceMotion }: { launchDate: string; reduceMot
   }, []);
 
   const remaining = now === null ? null : Math.max(0, target - now);
-  const launched = remaining === 0;
+  const launchDatePassed = remaining === 0 && now !== null && now > target;
   const total = remaining === null ? 0 : Math.floor(remaining / 1000);
   const parts = [
     { label: 'Days', value: Math.floor(total / 86400) },
@@ -117,11 +117,11 @@ function Countdown({ launchDate, reduceMotion }: { launchDate: string; reduceMot
   return (
     <div className="mt-7">
       <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-text-tertiary">
-        {launched ? 'Launch day is here' : `Launching ${dateLabel}`}
+        {launchDatePassed ? 'Launch date to be announced' : `Launching ${dateLabel}`}
       </p>
-      {launched ? (
+      {launchDatePassed ? (
         <p className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-          VoiceAI WhatsApp Assistant is launching today. Get in touch for early access.
+          VoiceAI WhatsApp Assistant is still in development. Get in touch for early access.
         </p>
       ) : (
         <div

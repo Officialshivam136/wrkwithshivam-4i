@@ -101,26 +101,21 @@ export default function ProjectPage({ params }: ProjectPageProps) {
       </section>
 
       {/* Main Image */}
-      <section className="px-6 md:px-8 -mt-12 md:-mt-16 relative z-10 mb-20">
-        <div className="max-w-5xl mx-auto">
-          {project.image ? (
+      {project.image && (
+        <section className="px-6 md:px-8 -mt-12 md:-mt-16 relative z-10 mb-20">
+          <div className="max-w-5xl mx-auto">
             <Image
               src={withBase(project.image)}
               alt={project.title}
               width={1200}
               height={750}
+              unoptimized={project.image.startsWith('http')}
               className="w-full rounded-2xl border border-border aspect-video object-cover bg-bg-secondary shadow-2xl"
               priority
             />
-          ) : (
-            <div className="w-full rounded-2xl border border-border aspect-video bg-bg-secondary flex items-center justify-center shadow-2xl">
-              <span className="text-text-tertiary font-medium">
-                Image Coming Soon
-              </span>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* Content */}
       <section className="px-6 md:px-8">
