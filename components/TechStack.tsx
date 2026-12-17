@@ -11,6 +11,7 @@ import { stack } from '@/data/stack';
 
 export function TechStack() {
   const [activeGroup, setActiveGroup] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
 
   const tags = useMemo(
     () => stack.flatMap((category) => category.technologies.map((tech) => ({ label: tech.name, group: category.name }))),
@@ -73,7 +74,17 @@ export function TechStack() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 lg:order-2 mx-auto w-full max-w-[520px]"
           >
-            <TagSphere tags={tags} activeGroup={activeGroup} />
+            <TagSphere tags={tags} activeGroup={activeGroup} paused={paused} />
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setPaused(!paused)}
+                className="stack-motion-control inline-flex min-h-11 items-center gap-2 rounded-full border border-border-light bg-bg-primary px-4 text-sm font-medium text-text-secondary hover:border-accent/60 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
+                {paused ? 'Resume rotation' : 'Pause rotation'}
+              </button>
+            </div>
           </motion.div>
         </div>
       </Container>

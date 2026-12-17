@@ -219,6 +219,78 @@ html.theme-switching *::after {
   to { filter: blur(0); opacity: 1; transform: translateY(0); }
 }
 
+.stack-globe-core {
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--grad-2) 18%, transparent), transparent 54%),
+    radial-gradient(circle at center, var(--glare), transparent 76%),
+    var(--bg-primary);
+  box-shadow: inset -1.5rem -1rem 4rem var(--bg-primary), 0 0 3.5rem var(--glare);
+}
+
+.stack-orbit {
+  border: 1px solid color-mix(in srgb, var(--grad-1) 32%, transparent);
+}
+
+.stack-orbit-cross {
+  border-color: color-mix(in srgb, var(--grad-2) 21%, transparent);
+}
+
+.stack-orbit::after {
+  position: absolute;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--grad-1);
+  box-shadow: 0 0 0.75rem 0.18rem var(--grad-1);
+  content: "";
+  offset-path: ellipse(50% 50% at 50% 50%);
+  animation: stack-orbit-travel 8s linear infinite;
+}
+
+.stack-orbit-cross::after {
+  background: var(--grad-2);
+  box-shadow: 0 0 0.75rem 0.18rem var(--grad-2);
+  animation-duration: 11s;
+  animation-delay: -4s;
+  animation-direction: reverse;
+}
+
+@keyframes stack-orbit-travel {
+  to { offset-distance: 100%; }
+}
+
+.stack-globe[data-paused="true"] .stack-orbit::after {
+  animation-play-state: paused;
+}
+
+.stack-globe-tag {
+  visibility: hidden;
+  z-index: calc(var(--tag-layer, 0) + var(--tag-priority, 0));
+  opacity: var(--tag-depth, 1);
+  transition: opacity 240ms ease;
+}
+
+.stack-globe[data-ready="true"] .stack-globe-tag {
+  visibility: visible;
+}
+
+.stack-globe-tag[data-highlight="on"] {
+  --tag-priority: 110;
+  opacity: max(var(--tag-depth), 0.78);
+}
+
+.stack-globe-tag[data-highlight="off"] {
+  opacity: calc(var(--tag-depth) * 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-orbit::after,
+  .stack-motion-control {
+    display: none;
+  }
+}
+
 /* Endless horizontal ticker (Capabilities strip) */
 @keyframes marquee {
   to {
