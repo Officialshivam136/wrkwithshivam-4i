@@ -27,21 +27,21 @@ export function SectionHeading({ eyebrow, title, description, className, align =
     >
       {eyebrow && (
         <div className={cn(
-          'flex items-center gap-3 mb-5',
+          'flex items-center gap-3 mb-4',
           align === 'center' && 'justify-center'
         )}>
-          <span aria-hidden="true" className="h-px w-7 bg-gradient-to-r from-accent to-emerald-400" />
-          <p className="text-xs font-semibold tracking-[0.17em] uppercase text-text-secondary">
+          <span aria-hidden="true" className="h-px w-6 bg-accent" />
+          <p className="font-mono text-xs font-medium text-text-secondary">
             {eyebrow}
           </p>
         </div>
       )}
-      <h2 className="font-heading text-[clamp(2.1rem,5.8vw,4.55rem)] font-bold leading-[1.02] tracking-[-0.055em] text-text-primary">
+      <h2 className="font-heading text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.04em] text-text-primary">
         {title}
       </h2>
       {description && (
         <p className={cn(
-          'mt-4 max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed',
+          'mt-4 max-w-2xl text-base text-text-secondary leading-relaxed',
           align === 'center' && 'mx-auto'
         )}>
           {description}

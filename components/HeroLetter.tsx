@@ -43,16 +43,14 @@ export function HeroLetter() {
   return (
     <div
       ref={ref}
-      className="relative rounded-2xl border border-border bg-bg-secondary p-6 shadow-sm sm:p-8"
-      style={{ transform: 'rotate(-0.6deg)' }}
+      className="relative rounded-2xl border border-border bg-bg-secondary p-6 sm:p-8"
     >
-      <span aria-hidden="true" className="absolute -top-3 left-8 h-6 w-16 -rotate-3 rounded-sm bg-accent/25 backdrop-blur-sm" />
-      <p className="mb-4 text-xs font-medium uppercase tracking-widest text-text-tertiary">A letter to tomorrow</p>
+      <p className="mb-4 font-mono text-xs text-text-tertiary">A letter to tomorrow</p>
       {/* Full text stays in the DOM for screen readers; the visible copy types out. */}
       <p className="sr-only">{LETTER}</p>
-      <p aria-hidden="true" className="min-h-[15rem] whitespace-pre-wrap font-serif text-[15px] italic leading-relaxed text-text-primary sm:min-h-[13rem] sm:text-base">
+      <p aria-hidden="true" className="min-h-[15rem] whitespace-pre-wrap font-body text-[15px] leading-relaxed text-text-primary sm:min-h-[13rem] sm:text-base">
         {shown}
-        {!done && <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] animate-pulse bg-accent" />}
+        {!done && <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] bg-accent" />}
       </p>
     </div>
   );

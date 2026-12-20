@@ -11,10 +11,10 @@ import { experience, type Experience } from '@/data/experience';
 import { withBase } from '@/lib/runtime';
 
 const typeBadge: Record<Experience['type'], { label: string; className: string }> = {
-  'ai-engineer': { label: 'AI Engineer', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30' },
-  'full-time': { label: 'Full-Time', className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25' },
-  internship: { label: 'Internship', className: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/25' },
-  freelance: { label: 'Freelance', className: 'bg-accent/10 text-accent-hover border-accent/25' },
+  'ai-engineer': { label: 'AI Engineer', className: 'bg-bg-elevated text-text-primary border-border-light' },
+  'full-time': { label: 'Full-Time', className: 'bg-bg-elevated text-text-primary border-border-light' },
+  internship: { label: 'Internship', className: 'bg-bg-elevated text-text-secondary border-border' },
+  freelance: { label: 'Freelance', className: 'bg-bg-elevated text-text-secondary border-border' },
 };
 
 const period = (exp: Experience) =>
@@ -43,8 +43,8 @@ export function ExperienceSection() {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 md:mb-16">
           <SectionHeading
             eyebrow="Experience"
-            title="Where I&rsquo;ve Worked."
-            description="Pick a role to see what I did there."
+            title="Where I&rsquo;ve worked"
+            description="Pick a role to see what I built there."
             className="mb-0 md:mb-0"
           />
           <motion.a
@@ -115,8 +115,8 @@ export function ExperienceSection() {
                   {/* Timeline dot */}
                   <span
                     className={cn(
-                      'hidden lg:block absolute left-[14px] top-1/2 -translate-y-1/2 w-[11px] h-[11px] rounded-full ring-4 ring-bg-secondary transition-colors',
-                      isActive ? 'bg-accent-hover shadow-[0_0_14px_3px_rgba(59,130,246,0.6)]' : 'bg-border-light'
+                      'hidden lg:block absolute left-[14px] top-1/2 -translate-y-1/2 w-[10px] h-[10px] rounded-full ring-4 ring-bg-secondary transition-colors',
+                      isActive ? 'bg-accent' : 'bg-border-light'
                     )}
                   />
                   <span className="relative block font-heading font-semibold text-[15px] leading-snug">

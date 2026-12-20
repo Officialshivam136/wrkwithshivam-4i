@@ -7,10 +7,10 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { staggerContainer, fadeInUp } from '@/lib/animations';
 
 const steps = [
-  { number: '01', title: 'DISCOVER', description: 'Understand the business, users and requirements.' },
-  { number: '02', title: 'DESIGN', description: 'Plan the experience, architecture and product flow.' },
-  { number: '03', title: 'BUILD', description: 'Develop, integrate, test and iterate.' },
-  { number: '04', title: 'LAUNCH', description: 'Deploy, monitor and improve.' },
+  { number: '01', title: 'Discover', description: 'Understand the business, users, and requirements.' },
+  { number: '02', title: 'Design', description: 'Plan the experience, architecture, and product flow.' },
+  { number: '03', title: 'Build', description: 'Develop, integrate, test, and iterate.' },
+  { number: '04', title: 'Launch', description: 'Deploy, monitor, and improve.' },
 ];
 
 export function Process() {
@@ -20,26 +20,26 @@ export function Process() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="process" className="py-24 md:py-32 bg-bg-secondary">
+    <section id="process" className="py-20 md:py-28 bg-bg-secondary">
       <Container className="max-w-7xl">
-        <SectionHeading eyebrow="Process" title="From Idea to Production." />
+        <SectionHeading eyebrow="Process" title="From idea to production" />
 
-        <div ref={track} className="mt-16 md:mt-24 relative">
+        <div ref={track} className="mt-14 md:mt-20 relative">
           {/* Desktop connecting line */}
-          <div className="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-px bg-border-light" />
+          <div className="hidden md:block absolute top-5 left-[12.5%] right-[12.5%] h-px bg-border" />
           <motion.div
             style={{ scaleX: progress }}
-            className="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-px origin-left bg-gradient-to-r from-accent to-emerald-400"
+            className="hidden md:block absolute top-5 left-[12.5%] right-[12.5%] h-px origin-left bg-accent"
           />
           {/* Mobile connecting line */}
-          <div className="md:hidden absolute top-6 bottom-6 left-6 w-px bg-border-light" />
+          <div className="md:hidden absolute top-5 bottom-5 left-5 w-px bg-border" />
           <motion.div
             style={{ scaleY: progress }}
-            className="md:hidden absolute top-6 bottom-6 left-6 w-px origin-top bg-gradient-to-b from-accent to-emerald-400"
+            className="md:hidden absolute top-5 bottom-5 left-5 w-px origin-top bg-accent"
           />
 
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-4 relative z-10"
+            className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 relative z-10"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -49,17 +49,17 @@ export function Process() {
               <motion.div
                 key={step.number}
                 variants={fadeInUp}
-                className="group flex flex-row md:flex-col items-start md:items-center gap-6 md:gap-0"
+                className="group flex flex-row md:flex-col items-start md:items-center gap-5 md:gap-0"
               >
-                <div className="flex-shrink-0 w-12 h-12 rounded-full border-2 border-accent bg-bg-secondary flex items-center justify-center text-accent-hover font-heading font-bold text-sm transition-all duration-300 group-hover:bg-accent group-hover:text-accent-fg group-hover:scale-110 group-hover:shadow-[0_0_0_6px_rgba(59,130,246,0.25)]">
+                <div className="flex-shrink-0 w-10 h-10 rounded-full border border-border-light bg-bg-primary flex items-center justify-center text-text-primary font-mono font-medium text-xs tabular-nums transition-colors duration-200 group-hover:border-accent group-hover:text-accent">
                   {step.number}
                 </div>
 
-                <div className="md:text-center md:mt-6 flex flex-col md:items-center pt-2 md:pt-0">
-                  <h3 className="font-heading font-bold text-lg text-text-primary tracking-wide">
+                <div className="md:text-center md:mt-5 flex flex-col md:items-center pt-1.5 md:pt-0">
+                  <h3 className="font-heading font-medium text-lg text-text-primary">
                     {step.title}
                   </h3>
-                  <p className="text-text-secondary text-sm mt-2 leading-relaxed md:max-w-[200px]">
+                  <p className="text-text-secondary text-sm mt-1.5 leading-relaxed md:max-w-[200px]">
                     {step.description}
                   </p>
                 </div>

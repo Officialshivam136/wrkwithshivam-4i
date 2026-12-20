@@ -19,8 +19,8 @@ export function Capabilities() {
       <div className="flex w-max animate-marquee" aria-hidden="true">
         {[...half, ...half].map((capability, index) => (
           <div key={index} className="flex items-center gap-4 px-6 md:px-8">
-            <div className="w-2 h-2 rotate-45 bg-accent flex-shrink-0" />
-            <span className="font-heading text-lg md:text-2xl font-semibold text-text-secondary whitespace-nowrap uppercase tracking-wide">
+            <span className="h-1 w-1 rounded-full bg-accent flex-shrink-0" />
+            <span className="font-heading text-base md:text-lg font-medium text-text-secondary whitespace-nowrap">
               {capability}
             </span>
           </div>

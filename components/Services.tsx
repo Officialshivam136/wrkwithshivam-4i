@@ -32,26 +32,18 @@ const icons: Record<string, React.ReactNode> = {
   zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
 };
 
-// Full class names so Tailwind can see them.
-const tones = {
-  blue: { tile: 'from-blue-500/25 to-blue-500/5 text-blue-600 ring-blue-500/30 dark:text-blue-400', check: 'text-blue-600 dark:text-blue-400', link: 'text-blue-600 dark:text-blue-400', hover: 'hover:border-blue-500/50', num: 'text-blue-600/80 dark:text-blue-400/80' },
-  emerald: { tile: 'from-emerald-500/25 to-emerald-500/5 text-emerald-600 ring-emerald-500/30 dark:text-emerald-400', check: 'text-emerald-600 dark:text-emerald-400', link: 'text-emerald-600 dark:text-emerald-400', hover: 'hover:border-emerald-500/50', num: 'text-emerald-600/80 dark:text-emerald-400/80' },
-  amber: { tile: 'from-amber-500/25 to-amber-500/5 text-amber-600 ring-amber-500/30 dark:text-amber-400', check: 'text-amber-600 dark:text-amber-400', link: 'text-amber-700 dark:text-amber-400', hover: 'hover:border-amber-500/50', num: 'text-amber-600/80 dark:text-amber-400/80' },
-  rose: { tile: 'from-rose-500/25 to-rose-500/5 text-rose-600 ring-rose-500/30 dark:text-rose-400', check: 'text-rose-600 dark:text-rose-400', link: 'text-rose-600 dark:text-rose-400', hover: 'hover:border-rose-500/50', num: 'text-rose-600/80 dark:text-rose-400/80' },
-} as const;
-
 export function Services() {
   return (
-    <section id="services" className="py-24 md:py-32 bg-bg-primary">
+    <section id="services" className="py-20 md:py-28 bg-bg-primary">
       <Container className="max-w-7xl">
         <SectionHeading
           eyebrow="Services"
-          title="What We Build."
-          description="Four ways we can help — from a first website to a full product."
+          title="What we build"
+          description="Four ways we can help, from a first website to a full product."
         />
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-12 md:mt-16"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -59,52 +51,46 @@ export function Services() {
         >
           {services.map((service) => (
             <motion.div key={service.number} variants={fadeInUp} className="h-full">
-              <SpotlightCard className={`bg-bg-secondary ${tones[service.tone].hover}`}>
+              <SpotlightCard className="bg-bg-secondary hover:border-border-light">
                 <div className="relative z-10 flex h-full flex-col p-6 sm:p-8">
 
                   <div className="relative mb-6">
                     <ServiceGraphic kind={service.icon} />
                   </div>
 
-                  <div className="relative flex items-center gap-4">
-                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1 transition-transform duration-300 group-hover:scale-105 ${tones[service.tone].tile}`}>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-7 w-7"
-                        aria-hidden="true"
-                      >
-                        {icons[service.icon]}
-                      </svg>
-                    </div>
-                    <h3 className="font-heading text-xl font-bold text-text-primary sm:text-2xl">
-                      {service.title}
-                    </h3>
-                  </div>
-
-                  <p className="relative mt-5 leading-relaxed text-text-secondary">
-                    {service.description}
-                  </p>
-
-                  <ul className="relative mt-6 grid gap-x-6 gap-y-3 border-t border-border pt-6 sm:grid-cols-2">
-                    {service.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5 text-sm text-text-secondary">
+                  <div className="relative flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-light bg-bg-elevated text-text-primary">
                         <svg
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="2.5"
+                          strokeWidth="1.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${tones[service.tone].check}`}
+                          className="h-5 w-5"
                           aria-hidden="true"
                         >
-                          <path d="M5 13l4 4L19 7" />
+                          {icons[service.icon]}
                         </svg>
+                      </div>
+                      <h3 className="font-heading text-xl font-medium text-text-primary sm:text-2xl">
+                        {service.title}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-xs text-text-tertiary tabular-nums">
+                      {service.number}
+                    </span>
+                  </div>
+
+                  <p className="relative mt-4 text-sm leading-relaxed text-text-secondary sm:text-base">
+                    {service.description}
+                  </p>
+
+                  <ul className="relative mt-6 grid gap-x-6 gap-y-2.5 border-t border-border pt-5 sm:grid-cols-2">
+                    {service.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5 text-sm text-text-secondary">
+                        <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
                         {point}
                       </li>
                     ))}
@@ -112,7 +98,7 @@ export function Services() {
 
                   <a
                     href="#contact"
-                    className={`relative mt-auto inline-flex items-center gap-1.5 self-start pt-7 pb-1 text-sm font-semibold transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm ${tones[service.tone].link}`}
+                    className="relative mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-medium text-text-primary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                   >
                     Discuss this project <span aria-hidden="true">→</span>
                   </a>

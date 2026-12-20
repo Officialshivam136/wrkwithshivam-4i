@@ -14,12 +14,12 @@ export function Projects() {
   return (
     <section id="work" aria-labelledby="work-title" className="work-section scroll-mt-16 border-y border-border bg-bg-secondary py-20 sm:py-24 lg:py-32">
       <Container>
-        <header className="mb-10 grid gap-4 sm:mb-12 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,19rem)] sm:items-end sm:gap-8">
-          <h2 id="work-title" className="font-heading text-[clamp(2.85rem,8.5vw,6.25rem)] font-bold leading-[0.95] tracking-[-0.065em] text-text-primary">
-            Selected <span className="work-shiny-text inline-block">work.</span>
+        <header className="mb-10 grid gap-4 sm:mb-12 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,20rem)] sm:items-end sm:gap-8">
+          <h2 id="work-title" className="font-heading text-[clamp(2.4rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-text-primary">
+            Selected <span className="text-accent">work</span>
           </h2>
           <p className="max-w-sm text-sm leading-relaxed text-text-secondary sm:pb-1 sm:text-base">
-            Websites and stores built for clients, alongside products I’m developing.
+            Websites, stores, and products built for real users.
           </p>
         </header>
 

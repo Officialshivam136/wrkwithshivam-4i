@@ -15,10 +15,10 @@ export function Testimonials() {
       <Container className="max-w-7xl">
         <SectionHeading 
           eyebrow="Testimonials" 
-          title="What Clients Say." 
+          title="What clients say" 
         />
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {testimonials.map((testimonial: Testimonial, index: number) => (
             <AnimateIn 
               key={testimonial.id}

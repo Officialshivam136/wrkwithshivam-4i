@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { slideInLeft, slideInRight } from '@/lib/animations';
 import { Container } from '@/components/ui/Container';
-import { TiltCard } from '@/components/ui/TiltCard';
 import { siteConfig } from '@/data/site';
 import { withBase } from '@/lib/runtime';
 
@@ -21,12 +20,12 @@ export function About() {
             viewport={{ once: true, margin: '-100px' }}
             className="flex flex-col"
           >
-            <motion.h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary leading-[1.1]">
-              <span className="block">Turning Ideas Into</span>
-              <span className="block">Production-Ready <span className="text-accent">Products.</span></span>
+            <motion.h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.035em] text-text-primary leading-[1.08]">
+              <span className="block">Turning ideas into</span>
+              <span className="block">production-ready <span className="text-accent">products</span></span>
             </motion.h2>
 
-            <p className="mt-6 text-text-secondary text-lg leading-relaxed">
+            <p className="mt-6 text-text-secondary text-base sm:text-lg leading-relaxed">
               I&apos;m Shivam Singh — a Computer Science Engineer, full-stack
               developer and an AI Engineer at{' '}
               <span className="text-text-primary font-medium">{siteConfig.company.name}</span>,
@@ -41,14 +40,14 @@ export function About() {
             </p>
 
             <div className="mt-8">
-              <h3 className="text-sm uppercase tracking-[0.2em] text-accent font-medium mb-4">
+              <h3 className="font-mono text-xs text-accent mb-4">
                 Education
               </h3>
-              <div className="border-l-2 border-border-light pl-4 mb-4">
+              <div className="border-l border-border-light pl-4 mb-4">
                 <h4 className="font-medium text-text-primary">B.Tech in Computer Science Engineering</h4>
                 <p className="text-sm text-text-secondary">Ajay Kumar Garg Engineering College, Ghaziabad</p>
               </div>
-              <div className="border-l-2 border-border-light pl-4 mb-4">
+              <div className="border-l border-border-light pl-4 mb-4">
                 <h4 className="font-medium text-text-primary">Diploma in Computer Science</h4>
                 <p className="text-sm text-text-secondary">Government Polytechnic</p>
               </div>
@@ -61,26 +60,21 @@ export function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-100px' }}
-            className="flex justify-center mt-14 lg:mt-0"
+            className="flex justify-center mt-12 lg:mt-0"
           >
-            <TiltCard max={10} glare={false}>
-            <div className="relative">
-              {/* Accent glow behind photo */}
-              <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl" />
-              <div className="relative rounded-2xl border border-border-light overflow-hidden bg-bg-secondary shadow-2xl shadow-black/20">
+            <div className="relative rounded-2xl border border-border-light bg-bg-secondary p-2">
+              <div className="overflow-hidden rounded-xl bg-bg-elevated">
                 <img
                   src={withBase('/shivam-singh.jpg')}
                   alt="Shivam Singh — Full-Stack Developer"
-                  className="w-[300px] h-[370px] sm:w-[380px] sm:h-[460px] object-cover object-top"
+                  className="w-[300px] h-[360px] sm:w-[360px] sm:h-[440px] object-cover object-top"
                 />
               </div>
-              {/* Floating badge, lifted off the photo in 3D */}
-              <div className="absolute -bottom-5 -left-5 rounded-xl border border-border-light bg-bg-elevated/90 backdrop-blur px-4 py-3 shadow-xl shadow-black/40 [transform:translateZ(50px)]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-text-tertiary">AI Engineer</p>
-                <p className="font-heading font-semibold text-text-primary text-sm mt-0.5">{siteConfig.company.name}</p>
+              <div className="flex items-center justify-between px-2 pt-3 pb-1">
+                <p className="font-heading font-medium text-text-primary text-sm">{siteConfig.company.name}</p>
+                <p className="font-mono text-xs text-text-tertiary">AI Engineer</p>
               </div>
             </div>
-            </TiltCard>
           </motion.div>
         </div>
       </Container>
