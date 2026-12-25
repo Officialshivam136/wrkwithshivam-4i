@@ -111,9 +111,9 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-bg-secondary">
+    <section id="contact" className="relative py-20 md:py-28 pb-28">
       <Container className="max-w-7xl">
-        <SectionHeading eyebrow="Contact" title="Start a Conversation." />
+        <SectionHeading eyebrow="Ch. 09 · Contact" title="Start a conversation" />
 
         <div className="lg:grid lg:grid-cols-5 lg:gap-16 mt-12">
           {/* Left Column: Contact Info */}
@@ -230,7 +230,7 @@ export function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="bg-bg-primary border border-border rounded-xl p-6 md:p-8">
+              <form onSubmit={handleSubmit} noValidate className="glass-3d rounded-2xl p-6 md:p-8">
                 {status === 'error' && (
                   <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-600 dark:text-red-400 text-sm">
                     {serverError}

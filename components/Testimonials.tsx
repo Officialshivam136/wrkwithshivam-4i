@@ -11,10 +11,10 @@ export function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="py-24 md:py-32 bg-bg-primary">
+    <section id="testimonials" className="relative py-20 md:py-28">
       <Container className="max-w-7xl">
         <SectionHeading 
-          eyebrow="Testimonials" 
+          eyebrow="Client Voices" 
           title="What clients say" 
         />
         
@@ -25,7 +25,7 @@ export function Testimonials() {
               variants={fadeInUp}
               delay={index * 0.1}
             >
-              <SpotlightCard className="bg-bg-secondary">
+              <SpotlightCard className="glass-3d">
               <figure className="relative z-10 flex h-full flex-col p-7 sm:p-8">
                 {/* Quote Icon */}
                 <svg

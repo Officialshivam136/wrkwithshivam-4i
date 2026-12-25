@@ -11,6 +11,7 @@ interface ButtonProps {
   type?: 'button' | 'submit';
   disabled?: boolean;
   ariaLabel?: string;
+  'data-cursor'?: string;
 }
 
 export function Button({
@@ -23,6 +24,7 @@ export function Button({
   type = 'button',
   disabled = false,
   ariaLabel,
+  'data-cursor': dataCursor,
 }: ButtonProps) {
   const baseStyles = cn(
     'inline-flex items-center justify-center font-medium transition-colors duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:opacity-50 disabled:pointer-events-none',
@@ -39,20 +41,20 @@ export function Button({
     const isExternal = href.startsWith('http');
     if (isExternal) {
       return (
-        <a href={href} className={baseStyles} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel}>
+        <a href={href} className={baseStyles} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel} data-cursor={dataCursor}>
           {children}
         </a>
       );
     }
     return (
-      <Link href={href} className={baseStyles} aria-label={ariaLabel}>
+      <Link href={href} className={baseStyles} aria-label={ariaLabel} data-cursor={dataCursor}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} className={baseStyles} disabled={disabled} aria-label={ariaLabel}>
+    <button type={type} onClick={onClick} className={baseStyles} disabled={disabled} aria-label={ariaLabel} data-cursor={dataCursor}>
       {children}
     </button>
   );

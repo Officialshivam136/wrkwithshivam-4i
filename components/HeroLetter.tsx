@@ -43,9 +43,9 @@ export function HeroLetter() {
   return (
     <div
       ref={ref}
-      className="relative rounded-2xl border border-border bg-bg-secondary p-6 sm:p-8"
+      className="relative rounded-2xl border border-transparent bg-transparent p-6 sm:p-8"
     >
-      <p className="mb-4 font-mono text-xs text-text-tertiary">A letter to tomorrow</p>
+      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">A letter to tomorrow</p>
       {/* Full text stays in the DOM for screen readers; the visible copy types out. */}
       <p className="sr-only">{LETTER}</p>
       <p aria-hidden="true" className="min-h-[15rem] whitespace-pre-wrap font-body text-[15px] leading-relaxed text-text-primary sm:min-h-[13rem] sm:text-base">

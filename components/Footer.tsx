@@ -58,7 +58,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-bg-primary">
+    <footer className="border-t border-border bg-bg-primary/80 backdrop-blur-md pb-20 sm:pb-16">
       <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 items-center text-center md:text-left">
           

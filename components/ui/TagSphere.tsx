@@ -197,8 +197,8 @@ export function TagSphere({ tags, activeGroup, paused, className }: TagSpherePro
               className={cn(
                 'block whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold transition-[color,border-color,background-color,box-shadow] duration-300 sm:px-3.5 sm:py-1.5 sm:text-sm',
                 lit
-                  ? 'border-accent/50 bg-bg-elevated text-text-primary shadow-[0_0_18px_rgba(59,130,246,0.3)]'
-                  : 'border-border bg-bg-primary text-text-tertiary'
+                  ? 'border-accent/55 bg-bg-elevated/90 text-text-primary shadow-[0_0_18px_rgba(255,207,122,0.3)]'
+                  : 'border-border bg-bg-primary/60 text-text-tertiary'
               )}
             >
               {tag.label}

@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { CardContainer, CardBody, CardItem } from '@/components/3d/Card3D';
 import { ServiceGraphic } from '@/components/ui/ServiceGraphic';
 import { services } from '@/data/services';
 import { staggerContainer, fadeInUp } from '@/lib/animations';
@@ -34,12 +34,12 @@ const icons: Record<string, React.ReactNode> = {
 
 export function Services() {
   return (
-    <section id="services" className="py-20 md:py-28 bg-bg-primary">
+    <section id="services" className="relative py-20 md:py-28">
       <Container className="max-w-7xl">
         <SectionHeading
-          eyebrow="Services"
+          eyebrow="Ch. 03 · Services"
           title="What we build"
-          description="Four ways we can help, from a first website to a full product."
+          description="Four ways we turn ambitious ideas into shipped products."
         />
 
         <motion.div
@@ -51,16 +51,15 @@ export function Services() {
         >
           {services.map((service) => (
             <motion.div key={service.number} variants={fadeInUp} className="h-full">
-              <SpotlightCard className="bg-bg-secondary hover:border-border-light">
-                <div className="relative z-10 flex h-full flex-col p-6 sm:p-8">
-
-                  <div className="relative mb-6">
+              <CardContainer maxTilt={7} cursorLabel={service.number}>
+                <CardBody className="glass-3d flex flex-col rounded-2xl p-6 sm:p-8 transition-colors hover:border-accent/45">
+                  <CardItem translateZ={30} className="relative mb-6">
                     <ServiceGraphic kind={service.icon} />
-                  </div>
+                  </CardItem>
 
-                  <div className="relative flex items-center justify-between gap-4">
+                  <CardItem translateZ={22} className="relative flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-light bg-bg-elevated text-text-primary">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
                         <svg
                           viewBox="0 0 24 24"
                           fill="none"
@@ -74,36 +73,43 @@ export function Services() {
                           {icons[service.icon]}
                         </svg>
                       </div>
-                      <h3 className="font-heading text-xl font-medium text-text-primary sm:text-2xl">
+                      <h3 className="font-display text-2xl font-normal tracking-[0.02em] text-text-primary uppercase sm:text-[1.9rem]">
                         {service.title}
                       </h3>
                     </div>
-                    <span className="font-mono text-xs text-text-tertiary tabular-nums">
+                    <span className="font-mono text-xs text-accent tabular-nums">
                       {service.number}
                     </span>
-                  </div>
+                  </CardItem>
 
-                  <p className="relative mt-4 text-sm leading-relaxed text-text-secondary sm:text-base">
-                    {service.description}
-                  </p>
+                  <CardItem translateZ={16}>
+                    <p className="relative mt-4 text-sm leading-relaxed text-text-secondary sm:text-base">
+                      {service.description}
+                    </p>
+                  </CardItem>
 
-                  <ul className="relative mt-6 grid gap-x-6 gap-y-2.5 border-t border-border pt-5 sm:grid-cols-2">
-                    {service.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5 text-sm text-text-secondary">
-                        <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  <CardItem translateZ={12} className="mt-6">
+                    <ul className="relative grid gap-x-6 gap-y-2.5 border-t border-border pt-5 sm:grid-cols-2">
+                      {service.points.map((point) => (
+                        <li key={point} className="flex items-start gap-2.5 text-sm text-text-secondary">
+                          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardItem>
 
-                  <a
-                    href="#contact"
-                    className="relative mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-medium text-text-primary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
-                  >
-                    Discuss this project <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </SpotlightCard>
+                  <CardItem translateZ={24} className="mt-auto pt-6">
+                    <a
+                      href="#contact"
+                      data-cursor="CHAT"
+                      className="relative inline-flex items-center gap-2 self-start font-mono text-xs uppercase tracking-[0.1em] text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    >
+                      Discuss this project <span aria-hidden="true">→</span>
+                    </a>
+                  </CardItem>
+                </CardBody>
+              </CardContainer>
             </motion.div>
           ))}
         </motion.div>

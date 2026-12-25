@@ -11,12 +11,12 @@ function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-accent to-emerald-400"
+      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#ffcf7a] via-[#fff0c9] to-[#7ba4d9] shadow-[0_0_12px_rgba(255,207,122,0.7)]"
     />
   );
 }
 
-/** Soft glow that trails the mouse (desktop only). */
+/** Soft cinema gold spotlight aura + subtle film grain overlay. */
 function CursorGlow() {
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(-600);
@@ -38,11 +38,14 @@ function CursorGlow() {
   if (reduceMotion) return null;
 
   return (
-    <motion.div
-      aria-hidden="true"
-      style={{ x: sx, y: sy }}
-      className="pointer-events-none fixed top-0 left-0 z-0 hidden dark:mix-blend-screen h-[500px] w-[500px] rounded-full bg-accent/[0.07] blur-[110px] md:block"
-    />
+    <>
+      <div aria-hidden="true" className="cinema-grain pointer-events-none fixed inset-0 z-[5]" />
+      <motion.div
+        aria-hidden="true"
+        style={{ x: sx, y: sy }}
+        className="pointer-events-none fixed top-0 left-0 z-0 hidden h-[500px] w-[500px] rounded-full bg-accent/[0.08] blur-[120px] dark:mix-blend-screen md:block"
+      />
+    </>
   );
 }
 

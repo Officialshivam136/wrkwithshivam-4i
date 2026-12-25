@@ -20,9 +20,9 @@ export function Process() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="process" className="py-20 md:py-28 bg-bg-secondary">
+    <section id="process" className="relative py-20 md:py-28">
       <Container className="max-w-7xl">
-        <SectionHeading eyebrow="Process" title="From idea to production" />
+        <SectionHeading eyebrow="Ch. 04 · Process" title="From idea to production" />
 
         <div ref={track} className="mt-14 md:mt-20 relative">
           {/* Desktop connecting line */}

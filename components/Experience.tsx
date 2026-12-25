@@ -38,11 +38,11 @@ export function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="py-24 md:py-32 bg-bg-secondary">
+    <section id="experience" className="relative py-20 md:py-28">
       <Container className="max-w-7xl">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 md:mb-16">
           <SectionHeading
-            eyebrow="Experience"
+            eyebrow="Ch. 06 · Experience"
             title="Where I&rsquo;ve worked"
             description="Pick a role to see what I built there."
             className="mb-0 md:mb-0"
@@ -132,8 +132,8 @@ export function ExperienceSection() {
 
           {/* Selected role */}
           <div id="exp-panel" role="tabpanel" aria-labelledby={`exp-tab-${active.id}`} className="lg:col-span-8">
-            <TiltCard max={2} className="rounded-2xl">
-              <div className="h-full min-h-[420px] p-6 md:p-10 rounded-2xl border border-border bg-bg-primary overflow-hidden">
+            <TiltCard max={3} className="rounded-2xl">
+              <div className="glass-3d h-full min-h-[420px] p-6 md:p-10 rounded-2xl overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={active.id}

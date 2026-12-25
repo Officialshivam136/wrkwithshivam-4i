@@ -9,7 +9,7 @@ export function Capabilities() {
     <section
       id="capabilities"
       aria-label="Capabilities"
-      className="w-full py-8 border-y border-border overflow-hidden scroll-mt-20 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
+      className="w-full py-7 border-y border-border bg-bg-primary/45 backdrop-blur-sm overflow-hidden scroll-mt-20 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
     >
       <ul className="sr-only">
         {siteConfig.capabilities.map((capability) => (
@@ -20,7 +20,7 @@ export function Capabilities() {
         {[...half, ...half].map((capability, index) => (
           <div key={index} className="flex items-center gap-4 px-6 md:px-8">
             <span className="h-1 w-1 rounded-full bg-accent flex-shrink-0" />
-            <span className="font-heading text-base md:text-lg font-medium text-text-secondary whitespace-nowrap">
+            <span className="font-display text-xl md:text-2xl tracking-[0.06em] text-text-secondary whitespace-nowrap uppercase">
               {capability}
             </span>
           </div>

@@ -1,11 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { Bebas_Neue, Instrument_Serif, Inter, Space_Grotesk, Space_Mono } from 'next/font/google';
 import { siteConfig } from '@/data/site';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { PageEffects } from '@/components/ui/PageEffects';
+import { SceneCanvas } from '@/components/3d/SceneCanvas';
+import { ChapterHUD } from '@/components/3d/ChapterHUD';
 import { themeInitScript } from '@/lib/theme-script';
+
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -20,10 +37,10 @@ const inter = Inter({
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  weight: ['400', '500'],
+  variable: '--font-space-mono',
+  weight: ['400', '700'],
   display: 'swap',
 });
 
@@ -52,8 +69,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f4ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#111110' },
+    { media: '(prefers-color-scheme: light)', color: '#efe9de' },
+    { media: '(prefers-color-scheme: dark)', color: '#05060a' },
   ],
 };
 
@@ -66,16 +83,21 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bebasNeue.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-bg-primary text-text-primary font-body antialiased">
+      <body className="min-h-screen bg-bg-primary text-text-primary font-body antialiased selection:bg-accent selection:text-accent-fg">
+        {/* Real-time Three.js Blender-style 3D cinema set scene */}
+        <SceneCanvas />
         <PageEffects />
         <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <main className="relative z-10 flex-1">{children}</main>
+        <div className="relative z-10">
+          <Footer />
+        </div>
+        <ChapterHUD />
       </body>
     </html>
   );

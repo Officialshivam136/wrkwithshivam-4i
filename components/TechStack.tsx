@@ -19,12 +19,12 @@ export function TechStack() {
   );
 
   return (
-    <section id="stack" className="py-24 md:py-32 bg-bg-secondary overflow-hidden">
+    <section id="stack" className="relative py-20 md:py-28 overflow-hidden">
       <Container className="max-w-7xl">
         <SectionHeading
-          eyebrow="Stack"
-          title="Tools We Use to Build Products."
-          description="Drag the globe to spin it, or pick a category to light up its tools."
+          eyebrow="Ch. 07 · Tech Core"
+          title="Tools powering the build"
+          description="Drag the 3D globe to spin it, or pick a category to light up its tools."
           className="mb-10 md:mb-12"
         />
 

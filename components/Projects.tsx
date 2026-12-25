@@ -12,14 +12,20 @@ export function Projects() {
   ];
 
   return (
-    <section id="work" aria-labelledby="work-title" className="work-section scroll-mt-16 border-y border-border bg-bg-secondary py-20 sm:py-24 lg:py-32">
+    <section id="work" aria-labelledby="work-title" className="work-section relative scroll-mt-16 border-y border-border py-20 sm:py-24 lg:py-32">
       <Container>
-        <header className="mb-10 grid gap-4 sm:mb-12 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,20rem)] sm:items-end sm:gap-8">
-          <h2 id="work-title" className="font-heading text-[clamp(2.4rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-text-primary">
-            Selected <span className="text-accent">work</span>
-          </h2>
+        <header className="mb-12 grid gap-4 sm:mb-14 sm:grid-cols-[minmax(0,1fr)_minmax(14rem,22rem)] sm:items-end sm:gap-8">
+          <div>
+            <p className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+              <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-accent to-transparent" />
+              Ch. 02 · Selected Work
+            </p>
+            <h2 id="work-title" className="font-display text-[clamp(3.1rem,8vw,6.2rem)] font-normal leading-[0.88] tracking-[0.02em] text-text-primary uppercase">
+              Featured <span className="font-serif text-[0.95em] italic font-normal lowercase text-accent">projects</span>
+            </h2>
+          </div>
           <p className="max-w-sm text-sm leading-relaxed text-text-secondary sm:pb-1 sm:text-base">
-            Websites, stores, and products built for real users.
+            Interactive 3D cards — hover to lift each layer in perspective.
           </p>
         </header>
 

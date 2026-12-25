@@ -30,13 +30,13 @@ export function SectionHeading({ eyebrow, title, description, className, align =
           'flex items-center gap-3 mb-4',
           align === 'center' && 'justify-center'
         )}>
-          <span aria-hidden="true" className="h-px w-6 bg-accent" />
-          <p className="font-mono text-xs font-medium text-text-secondary">
+          <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-accent to-transparent" />
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
             {eyebrow}
           </p>
         </div>
       )}
-      <h2 className="font-heading text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.04em] text-text-primary">
+      <h2 className="font-display text-[clamp(2.8rem,7vw,5.4rem)] font-normal leading-[0.94] tracking-[0.02em] text-text-primary uppercase">
         {title}
       </h2>
       {description && (
